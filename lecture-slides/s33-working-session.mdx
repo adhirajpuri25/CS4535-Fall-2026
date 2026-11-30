@@ -1,0 +1,231 @@
+---
+sidebar_position: 33
+title: "Working Session"
+image: /img/lectures/s33-working-session.webp
+---
+
+import RevealJS, { Slide } from '@site/src/components/RevealJS';
+import Img from '@site/src/components/Img';
+
+<RevealJS transition="slide">
+
+{/* ============================================ */}
+{/* COVER IMAGE */}
+{/* ============================================ */}
+
+<Slide>
+
+  <Img
+    src="/img/lectures/s33-working-session.webp"
+    prompt="Metaphorical scene: a racing pit stop. A small race car sits in a pit lane while a four-person pit crew works fast: one changes a tire, one checks a clipboard, one wipes the visor, one holds a sign board. On the pit wall, a whiteboard lists three cards labeled S1, two crossed off in green and one still red with a crew member running toward the car with a wrench. In the distance, a checkered flag hangs over a finish line with a banner reading Final Demos. Warm amber light on the red S1 card and the hurried mechanic, cool teal tones on the finished work and the calm crew members. 8-bit lo-fi pixel art, retro game aesthetic, clean outlines, 16:9 landscape. Top banner reads Working Session. Tagline reads Close the S1s. Bottom text reads CS 4535: Software Design and Delivery."
+    alt="A pit crew working on a small race car. A whiteboard shows three S1 cards, two crossed off and one still red, with a finish line labeled Final Demos in the distance."
+  />
+
+<aside className="notes">
+**Session:** Thu Dec 3 · Working Session
+
+This is a working session, not a demo day. Final demos are Dec 9–10, on staging, and Jon promotes staging to production after them. Attendance counts as a normal session.
+
+**Arc (65 min):**
+- 0–2: reminders
+- 2–10: S1 check, 2 minutes per team
+- 10–62: working session (study sessions for teams still short run 10–32)
+- 62–65: up next
+
+**Before class:**
+- Each team's S1 list from Monday: check which are still open.
+- Know which teams are still short of five participants after Monday, and who is free to take part.
+
+> **Transition:** Reminders, then the S1 check.
+</aside>
+
+</Slide>
+
+{/* ============================================ */}
+{/* REMINDERS */}
+{/* ============================================ */}
+
+<Slide>
+
+## Reminders
+
+<div style={{fontSize: '0.8em', textAlign: 'left'}}>
+
+- **TONIGHT, 23:59:** Checkpoint 3, the first draft of your Learning Summary Report. Also the last day to make an artifact or change your band, except reviews (through Dec 7) and stabilization fixes (through the Dec 8 cutoff)
+- **TONIGHT:** your team's user study, written up in your team repo, with at least five participants
+- **Mon Dec 7:** Review defense 2. The last day reviews count
+- **Tue Dec 8, 18:00:** the last merge to staging before final demos
+- **Wed Dec 9 and Thu Dec 10:** final demos, on staging
+- **Thu Dec 10:** Learning Summary Report
+
+</div>
+
+<aside className="notes">
+Keep this to 60 seconds.
+
+> **Transition:** First, where each team's S1s stand.
+</aside>
+
+</Slide>
+
+{/* ============================================ */}
+{/* TITLE */}
+{/* ============================================ */}
+
+<Slide>
+
+# CS 4535: Software Design & Delivery
+
+## Working Session
+
+<p style={{marginTop: '2em', fontSize: '0.8em', color: '#666'}}>
+  &copy;2026 Jonathan Bell, CC-BY-SA
+</p>
+
+<aside className="notes">
+No demos today. Final demos next week show what you built, on staging, and right after them staging goes to production. Today is the time to finish what Checkpoint 3 asks for and to close what blocks the promotion.
+
+> **Transition:** Here's what you'll be able to do after today.
+</aside>
+
+</Slide>
+
+{/* ============================================ */}
+{/* LEARNING OBJECTIVES */}
+{/* ============================================ */}
+
+<Slide>
+
+## Learning Objectives
+
+<p style={{fontSize: '0.85em', textAlign: 'left'}}>
+After this session, you'll be able to:
+</p>
+
+<ol style={{fontSize: '0.75em', textAlign: 'left'}}>
+  <li>Say what still blocks your team's promotion, who owns it, and when it merges</li>
+  <li>Finish your team's user study write-up and your Checkpoint 3 claim</li>
+  <li>Write a smoke test that someone outside your team can run</li>
+</ol>
+
+<aside className="notes">
+Objective 1 is the S1 check. Objectives 2 and 3 are the working session.
+
+> **Transition:** The check.
+</aside>
+
+</Slide>
+
+{/* ============================================ */}
+{/* S1 CHECK */}
+{/* ============================================ */}
+
+<Slide>
+
+## S1 check: 2 minutes per team
+
+<div style={{fontSize: '0.8em', textAlign: 'left'}}>
+
+1. **Your open S1 issues.** Each one's owner, and the day it merges
+2. **Anything that won't make the Dec 8 cutoff,** and which flag stays off in production because of it
+3. **What you need** from another team or from Jon
+
+</div>
+
+<p style={{fontSize: '0.7em', textAlign: 'left', marginTop: '1em', color: '#555'}}>
+Order: Cloud Workspaces, Paper Exams, Office Hours, Usability and Permissions.
+</p>
+
+<aside className="notes">
+Ask for the issue list filtered to `S1`, not a description. Write down every S1 without a merge day, and every flag that will stay off.
+
+> **Transition:** The rest of the hour is yours.
+</aside>
+
+</Slide>
+
+{/* ============================================ */}
+{/* WORKING SESSION */}
+{/* ============================================ */}
+
+<Slide>
+
+## Working session: in this order
+
+<div style={{fontSize: '0.78em', textAlign: 'left'}}>
+
+1. **Study sessions, if your team still has fewer than five participants** (next slide)
+2. **Your team's study write-up,** due tonight
+3. **Your Checkpoint 3 draft,** `README.md` committed tonight. Ask Jon if you aren't sure a link counts
+4. **Your S1s, then your S2s,** each a `stabilization` PR with a test and a staging check
+5. **Your promotion checklist** for final demos: flag state, playbook, and a smoke test written so someone outside your team can run it
+
+</div>
+
+<aside className="notes">
+Study and Checkpoint 3 come first because they're due tonight. S1s have until Tuesday's cutoff.
+
+Jon circulates. Go first to anyone with Checkpoint 3 questions. Tonight is the last day to make an artifact, so a question answered now still helps.
+
+> **Transition:** For teams still short on participants.
+</aside>
+
+</Slide>
+
+<Slide>
+
+## Still short of five participants? Run sessions now, 10–32
+
+<div style={{fontSize: '0.78em', textAlign: 'left'}}>
+
+Same format as Monday: 10 minutes, a P-number and a role, think-aloud, you don't help, then a debrief.
+
+**Your participant must not have used your flow yet.** That rules out anyone who tested your flow in Monday's bug bash or was already one of your participants.
+
+The write-up says the date, that the participant was a classmate, and the role they played.
+
+</div>
+
+<aside className="notes">
+In Monday's bug bash, Cloud tested Exams, Exams tested Office Hours, Office Hours tested Usability, and Usability tested Cloud. Cloud's participants therefore come from Exams or Office Hours, Usability's from Cloud or Exams, Exams' from Office Hours or Usability, and Office Hours' from Cloud or Usability.
+
+Ten minutes off their own work is the price of the other teams doing the same for them on Monday.
+
+> **Transition:** What's next.
+</aside>
+
+</Slide>
+
+{/* ============================================ */}
+{/* UP NEXT */}
+{/* ============================================ */}
+
+<Slide>
+
+## Up Next
+
+<div style={{fontSize: '0.85em', textAlign: 'left'}}>
+
+**Mon Dec 7 · Retro, Postmortem & Learning Summary Workshop · Review defense 2**
+
+Your Checkpoint 3 feedback comes back by Monday. The workshop turns it into the Learning Summary Report.
+
+</div>
+
+<div style={{fontSize: '0.75em', textAlign: 'left', marginTop: '1em'}}>
+
+**Before then:**
+
+- **Tonight, 23:59:** Checkpoint 3 and your team's study write-up
+- **Tue Dec 8, 18:00:** your S1s merged, the last merge before final demos
+- **Wed Dec 9 and Thu Dec 10:** final demos, on staging, with your promotion checklist
+
+</div>
+
+<aside className="notes">
+Students should leave with Checkpoint 3 either submitted or planned for tonight, and every open S1 with an owner and a merge day.
+</aside>
+
+</Slide>
+
+</RevealJS>

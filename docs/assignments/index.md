@@ -28,7 +28,7 @@ Everything in this collection is a **draft** until the semester begins. Dates an
 | [Reading Presentation](./reading-presentation.md) | Pairs, one group of three | Oct 21 · Oct 28 · Dec 2 | Pass |
 | Game Days | Individual, in pairs, in class | Thu Oct 22 · Thu Nov 5, nothing due afterwards | Pass |
 | Feature Freeze *(handout to follow)* | Team | Mon Nov 23 | Distinction |
-| Learning Summary Report *(handout to follow)* | Individual | Thu Dec 10 | The band claim itself |
+| [Learning Summary Report](./learning-summary-report.md) | Individual | Thu Dec 10 | The band claim itself |
 
 ## How work is assessed
 

@@ -619,17 +619,18 @@
       "notes": "Two pairs, one reading each, from the 13-reading list in the reading-presentation handout. Pre-reads posted 48h ahead. Running order: R8 first, then R9. 30 minutes each: 20 of talk, 10 of discussion."
     },
     {
-      "lectureId": "s33-demo-day-4",
-      "title": "Demo Day 4",
+      "lectureId": "s33-working-session",
+      "title": "Working Session",
       "dates": [
         "2026-12-03"
       ],
       "topics": [
-        "All teams demo on the live product"
+        "S1 check, 2 minutes per team",
+        "S1 fixes, study sessions for teams still short of five, study write-ups, Checkpoint 3"
       ],
-      "notes": "Checkpoint 3 due · promotion to production",
+      "notes": "Checkpoint 3 due · working session, not a demo day (final demos are Dec 9–10), so attendance counts once",
       "materials": {
-        "slides": "/lecture-slides/s33-demo-day-4"
+        "slides": "/lecture-slides/s33-working-session"
       }
     },
     {
@@ -675,7 +676,7 @@
       "materials": {
         "slides": "/lecture-slides/s36-final-demos-2"
       },
-      "notes": "Learning Summary Report due · January 2027 handoff review"
+      "notes": "Learning Summary Report due · January 2027 handoff review · final demos run on staging; Jon promotes staging to production after them"
     }
   ],
   "assignments": [
@@ -826,12 +827,14 @@
       "type": "project",
       "assignedDate": "2026-11-05",
       "dueDate": "2026-12-03",
-      "notes": "Written per-student judgment: on track for your declared band — yes or no, and why."
+      "url": "/docs/assignments/checkpoints#checkpoint-3",
+      "notes": "The first draft of your Learning Summary Report, committed to your report repo: everything but the reflection. Feedback by Mon Dec 7 marks each requirement accepted, or says what's wrong with the link."
     },
     {
       "id": "portfolio",
       "title": "Learning Summary Report",
       "type": "project",
+      "url": "/docs/assignments/learning-summary-report",
       "assignedDate": "2026-11-30",
       "dueDate": "2026-12-10",
       "notes": "State the band you are applying for and justify it against the published criteria, linking each requirement to its artifact. Graded as verification of a claim."

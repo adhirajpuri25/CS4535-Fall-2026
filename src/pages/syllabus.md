@@ -191,7 +191,7 @@ All eight outcomes at minimum standard. This is the comprehensive band, and a st
 - First implementation ticket merged and deployed **(LO3)**
 - At least 6 substantive code reviews across the term, at least 2 outside your own team, each one you can defend in person if we pick it on Nov 16 or Dec 7 **(LO4)**
 - You answer review on your own PRs, with no thread left dead. Judged as a habit across the term rather than per comment **(LO4)**
-- Game Days 1 and 2, with an action you took during each response **(LO5)**
+- At least one of Game Days 1 and 2, with an action you took during the response **(LO5)**
 - Your merged work carries tests where the change warrants them, and a flag when user-visible work is unfinished **(LO5)**
 - At least one user-visible change shipped in your team's project area **(LO6)**
 - A user study of your team's project area with at least five real users, which you helped plan, run, or analyze, and whose findings are written up in your team repo by Checkpoint 3 (Dec 3). It can study the current system, a prototype, or your shipped change **(LO6)**
@@ -271,7 +271,7 @@ Change it in either direction at any time through **Thu Dec 3**, with no penalty
 
 ### The Learning Summary Report
 
-Due **Thu Dec 10**.
+Due **Thu Dec 10**. The [handout](/docs/assignments/learning-summary-report) has the template and the reflection prompts.
 
 You state the band you are applying for and justify it against the criteria on this page, linking each requirement to the artifact that satisfies it: the PR, the review thread, the ADR, the postmortem, the dashboard.
 

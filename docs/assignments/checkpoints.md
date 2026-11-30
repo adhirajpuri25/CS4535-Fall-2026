@@ -23,8 +23,8 @@ Your team owns one area of Pawtograder from Oct 1 to Dec 10. The term has a shap
 | **Thu Nov 5** | **Checkpoint 2** | **A mostly working thing.** The main flow runs on staging behind your course flag, in your team's demo class |
 | Thu Nov 12 | Demo Day 3 | The main flow, end to end |
 | Mon Nov 23 | Feature freeze | Nothing new lands after this |
-| **Thu Dec 3** | **Checkpoint 3**, Demo Day 4 | **Wrapped up.** Shipped, tested, documented, with the user study written up and an ops playbook for what you shipped |
-| Dec 9–10 | Final demos and handoff | What January 2027 inherits |
+| **Thu Dec 3** | **Checkpoint 3**, working session | **Wrapped up.** Shipped, tested, documented, with the user study written up and an ops playbook for what you shipped |
+| Dec 9–10 | Final demos and handoff, on staging | What January 2027 inherits. Jon promotes staging to production after the demos |
 
 The charter's goal is allowed to change. The async sprint exists partly to find out that it should. When it changes, update section 2 of `charter.md` and say why in the commit message.
 
@@ -47,9 +47,11 @@ Each checkpoint has a team part and an individual part.
 
 **The team part.** We review your project against the row for that checkpoint in the table above. We read the backlog, the merged and open PRs, the charter's history, the meeting summaries, and the last demo, and your team gets written feedback within a week: what's on track, what's at risk, and the one thing most worth doing next.
 
-**The individual part.** Each of you submits a short survey in Pawtograder with links to your own work so far: your sprint artifact, your PRs, the reviews you've written, and your part in the user study. We read it against the same sources and send back a written judgment, on track or not, and why. When the answer is no, it says so plainly, while there's still time to act on it. From Checkpoint 2 on, the judgment also says what grade we realistically see you getting from here.
+**The individual part.** At Checkpoints 1 and 2, each of you submits a short survey in Pawtograder with links to your own work so far: your sprint artifact, your PRs, the reviews you've written, and your part in the user study. We read it against the same sources and send back a written judgment, on track or not, and why. When the answer is no, it says so plainly, while there's still time to act on it. From Checkpoint 2 on, the judgment also says what grade we realistically see you getting from here.
 
-Submitting each checkpoint survey is a Pass requirement. What's in it isn't graded. It's there so the feedback is about your actual work.
+Checkpoint 3 is different. You commit the first draft of your Learning Summary Report, in the same file as the final report. See [Checkpoint 3](#checkpoint-3).
+
+Submitting each checkpoint is a Pass requirement. What's in it isn't graded. It's there so the feedback is about your actual work.
 
 ## How the project counts toward your grade
 
@@ -62,7 +64,7 @@ Most of those links come from the project. At Pass, for example:
 - your part in your team's user study
 - your reviews, at least six across the term, two outside your team
 - your standups and sprint artifact
-- the action you took during each game day
+- the action you took during a game day
 
 A team that ships something good gives each member plenty to link. A team member who contributed little has little to link, whatever the team shipped. That's why every checkpoint asks for your own links, and why the team charter is the first thing we read when a grievance comes to us.
 
@@ -109,10 +111,68 @@ It takes about 10 minutes if your work is committed and linked.
 6. How your team is working: the same four ratings as Checkpoint 1, and an optional comment. Your teammates don't see them
 7. The biggest risk to your part of the project, and what would help
 
-Items 1 to 4 are laid out the way the Learning Summary Report will be: the requirement, then the link. Checkpoint 3 asks the same things, so what you write here carries forward.
+Items 1 to 4 are laid out the way the Learning Summary Report will be: the requirement, then the link. Checkpoint 3, the first draft of your Learning Summary Report, asks for the same links for every requirement in your band, so what you write here carries forward.
 
 It takes about 20 minutes if your work is linked.
 
+## Stabilization {#stabilization}
+
+**Mon Nov 30 to Thu Dec 10.** Feature freeze was Nov 23. From Nov 30, staging takes fixes only, through final demos and the handoff on Dec 10. Final demos run on staging. Jon promotes staging to production after them, so what you demo is what ships.
+
+**The last merge before final demos is Tue Dec 8, 18:00.** After that, staging stays as it is through the demos, and that's what gets promoted.
+
+**What can merge.** A PR merges only if it closes an issue labeled `stabilization`. Everything else waits for January: label the issue `deferred` and write in it what's left to do. Jon is the only one who merges.
+
+**A stabilization issue has:**
+
+- Steps that reproduce it on staging, in a demo class, or a link to the Sentry event.
+- A severity:
+  - **S1** blocks the promotion: data lost, a wrong grade, private data shown to the wrong person, or a flow from your team's Nov 23 goal that doesn't work. Merged by the Dec 8 cutoff, or your flag stays off in production.
+  - **S2** is something a user will hit. Fix it by the Dec 8 cutoff if you can. If not, it goes into the handoff with a note.
+  - **S3** goes to January.
+- Its "how would we know it broke, and who finds out first?" line. That line goes into your ops playbook.
+- An owner.
+
+Whoever finds a bug files it, with the owning team's label. The owning team gives every new issue a severity and an owner within one weekday.
+
+**A stabilization PR:**
+
+- Fixes one issue. If it's over 150 changed lines, the description says why it couldn't be smaller.
+- Adds a test that fails without the fix, wherever the bug can be tested.
+- Adds a migration only if the fix needs one, numbered after everything already on staging.
+- Gets a comment on its issue after it merges, saying what you checked on staging.
+
+S1 fixes get reviewed and merged first.
+
+**At final demos, each team also shows what the promotion needs:**
+
+- No open S1 issues.
+- Your flag state: each flag your work added, and which classes it should be on for in production.
+- Your ops playbook for what you shipped, merged where the maintainers will find it (`docs/operations/` on the platform).
+- The smoke test to run on production right after the promotion, written in your playbook so that someone outside your team can run it.
+
+**How this counts.** Stabilization work is evidence like any other. A fix counts if it merges by the Dec 8 cutoff, even though that's after the [Checkpoint 3](#checkpoint-3) deadline. A merged S1 or S2 fix in your team's area is a user-visible change shipped. A real bug you took from report to diagnosis to fix is an incident you triaged, for Credit. Reviews of stabilization PRs count toward your six under the [usual rules](./code-review.md).
+
 ## Checkpoint 3
 
-Same team review and the same survey, against the Checkpoint 3 row in the table. Checkpoint 3 is also the last day to change the band you're working toward, and it's the draft of your Learning Summary Report: If you can't link an artifact to a requirement on Dec 3, it's too late to make one. It gets its own section here when it opens.
+**Due Thu Dec 3, 23:59 ET.** Feedback by Mon Dec 7, in time for the Learning Summary Report workshop.
+
+Checkpoint 3 is the first draft of your [Learning Summary Report](./learning-summary-report.md). It contains the claim, and the reflection comes later. You name the band you're claiming, and for each requirement in that band and every band below it, you link the artifact that shows it.
+
+Dec 3 is the last day to change your target band, and the last day to make an artifact. If you can't link an artifact to a requirement on Dec 3, it's too late to make one. There are two exceptions:
+
+- **Reviews** count through Review defense 2 on Mon Dec 7.
+- **Stabilization fixes** count if they merge by the Dec 8, 18:00 cutoff. If one merges after Dec 3, add it to your report by Dec 10. Checkpoint 3 feedback won't cover it, so it's checked with the final report.
+
+**The team should be able to show:**
+
+- what you shipped, merged to staging behind its flag
+- tests on the shipped work, and an owner on every open S1
+- the user study written up in your team repo, with at least five real users. Classmates from other teams count, including the in-class sessions on Nov 30 (and on Dec 3, for teams still short), if the write-up says each participant was a classmate and what role they played
+- the ops playbook for what you shipped, and your flag state, as listed under [Stabilization](#stabilization)
+
+**What you submit** is `README.md` in your Learning Summary Report repo in Pawtograder, committed by Dec 3, 23:59. Fill in everything except the reflection: your project paragraph, your claim, and a line under each requirement from Pass up to the band you claim, with the link, or links, and one line on what it shows. If a requirement isn't met, write "not met." Bands are countable, so a partial claim still adds up to a letter, and we'd rather know now. For Distinction, name the four of the five you're claiming. For High Distinction, name the one. The [handout](./learning-summary-report.md) has the details. We read the last commit before the deadline.
+
+Much of it carries forward from Checkpoint 2. Start from what you wrote there. It takes about 45 minutes if your work is linked.
+
+**What comes back,** by Mon Dec 7: each requirement marked accepted, or what's wrong with the link, and the letter grade the accepted ones add up to. The Learning Summary Report on Dec 10 is the same file with those corrections, plus the reflection.
