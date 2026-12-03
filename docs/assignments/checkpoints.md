@@ -24,7 +24,7 @@ Your team owns one area of Pawtograder from Oct 1 to Dec 10. The term has a shap
 | Thu Nov 12 | Demo Day 3 | The main flow, end to end |
 | Mon Nov 23 | Feature freeze | Nothing new lands after this |
 | **Thu Dec 3** | **Checkpoint 3**, working session | **Wrapped up.** Shipped, tested, documented, with the user study written up and an ops playbook for what you shipped |
-| Dec 9–10 | Final demos and handoff, on staging | What January 2027 inherits. Wed Dec 9: Paper Exams, Office Hours, Usability and Permissions. Thu Dec 10: Cloud Workspaces, then the handoff review. Jon promotes staging to production after the demos |
+| Dec 9–10 | Final demos and handoff, on staging | What January 2027 inherits. Wed Dec 9: Paper Exams, then Office Hours. Thu Dec 10: Usability and Permissions, then Cloud Workspaces, then the handoff review. Jon promotes staging to production after the demos |
 
 The charter's goal is allowed to change. The async sprint exists partly to find out that it should. When it changes, update section 2 of `charter.md` and say why in the commit message.
 
@@ -144,14 +144,25 @@ Whoever finds a bug files it, with the owning team's label. The owning team give
 
 S1 fixes get reviewed and merged first.
 
-**At final demos, each team also shows what the promotion needs:**
+**How this counts.** Stabilization work is evidence like any other. A fix counts if it merges by the Dec 8 cutoff, even though that's after the [Checkpoint 3](#checkpoint-3) deadline. A merged S1 or S2 fix in your team's area is a user-visible change shipped. A real bug you took from report to diagnosis to fix is an incident you triaged, for Credit. Reviews of stabilization PRs count toward your six under the [usual rules](./code-review.md).
+
+## Final demos {#final-demos}
+
+**Wed Dec 9:** Paper Exams, then Office Hours. **Thu Dec 10:** Usability and Permissions, then Cloud Workspaces, then the January 2027 handoff review. Both days run on staging as it stands after the Dec 8 cutoff.
+
+Each team gets 20 minutes:
+
+1. **A 10-minute summary.** Cover your initial goals, what your user study revealed, the design decisions that mattered, and where the project stands against those goals, including the promotion checklist below.
+2. **A 10-minute semi-scripted demo.** A student from another team drives your feature while your team tells them what to do. Your team doesn't touch the keyboard. Prepare the script in advance: the steps, the accounts the driver signs in with, and the demo class to use. Where the driver gets stuck is what a January user will hit too.
+
+While each team presents, everyone else in the room fills out an [evaluation sheet](pathname:///worksheets/final-demo-evaluation.html) for that team. The team gets the answers back, without names, for its handoff.
+
+**In your summary, each team shows what the promotion needs:**
 
 - No open S1 issues.
 - Your flag state: each flag your work added, and which classes it should be on for in production.
 - Your ops playbook for what you shipped, merged where the maintainers will find it (`docs/operations/` on the platform).
 - The smoke test to run on production right after the promotion, written in your playbook so that someone outside your team can run it.
-
-**How this counts.** Stabilization work is evidence like any other. A fix counts if it merges by the Dec 8 cutoff, even though that's after the [Checkpoint 3](#checkpoint-3) deadline. A merged S1 or S2 fix in your team's area is a user-visible change shipped. A real bug you took from report to diagnosis to fix is an incident you triaged, for Credit. Reviews of stabilization PRs count toward your six under the [usual rules](./code-review.md).
 
 ## Checkpoint 3
 

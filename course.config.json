@@ -658,7 +658,8 @@
         "2026-12-09"
       ],
       "topics": [
-        "Final demos: Paper Exams, Office Hours, Usability and Permissions"
+        "Final demos: Paper Exams, then Office Hours",
+        "Each team: a 10-minute summary, then a 10-minute demo driven by a student from another team"
       ],
       "materials": {
         "slides": "/lecture-slides/s35-final-demos-1"
@@ -671,7 +672,8 @@
         "2026-12-10"
       ],
       "topics": [
-        "Final demo: Cloud Workspaces",
+        "Final demos: Usability and Permissions, then Cloud Workspaces",
+        "Each team: a 10-minute summary, then a 10-minute demo driven by a student from another team",
         "January 2027 handoff review"
       ],
       "materials": {
