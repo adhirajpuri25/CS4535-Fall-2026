@@ -24,7 +24,7 @@ Your team owns one area of Pawtograder from Oct 1 to Dec 10. The term has a shap
 | Thu Nov 12 | Demo Day 3 | The main flow, end to end |
 | Mon Nov 23 | Feature freeze | Nothing new lands after this |
 | **Thu Dec 3** | **Checkpoint 3**, working session | **Wrapped up.** Shipped, tested, documented, with the user study written up and an ops playbook for what you shipped |
-| Dec 9–10 | Final demos and handoff, on staging | What January 2027 inherits. Jon promotes staging to production after the demos |
+| Dec 9–10 | Final demos and handoff, on staging | What January 2027 inherits. Wed Dec 9: Paper Exams, Office Hours, Usability and Permissions. Thu Dec 10: Cloud Workspaces, then the handoff review. Jon promotes staging to production after the demos |
 
 The charter's goal is allowed to change. The async sprint exists partly to find out that it should. When it changes, update section 2 of `charter.md` and say why in the commit message.
 

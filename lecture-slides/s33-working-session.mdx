@@ -22,21 +22,21 @@ import Img from '@site/src/components/Img';
   />
 
 <aside className="notes">
-**Session:** Thu Dec 3 · Working Session
+**Session:** Thu Dec 3 · Working Session: working with agents, and an AI-assisted bug hunt
 
 This is a working session, not a demo day. Final demos are Dec 9–10, on staging, and Jon promotes staging to production after them. Attendance counts as a normal session.
 
 **Arc (65 min):**
-- 0–2: reminders
-- 2–10: S1 check, 2 minutes per team
-- 10–62: working session (study sessions for teams still short run 10–32)
-- 62–65: up next
+- 0–3: reminders and final demo days
+- 3–23: **Part 1, working with agents.** Mark up the draft rules in PR #1320 (worksheet), agree on a change with your team, then discuss
+- 23–33: **Part 2, the overnight QA run.** What eleven agents found on staging, and how they found it
+- 33–55: reproduce and file the findings in your area; the Office Hours usability pass runs alongside (Cloud's 5th study session runs 33–45)
+- 55–62: decide in class: each Blocker and candidate Blocker gets a merge day or a flag that stays off
+- 62–65: final demo days, up next
 
-**Before class:**
-- Each team's S1 list from Monday: check which are still open.
-- Know which teams are still short of five participants after Monday, and who is free to take part.
+**Before class:** print the worksheet (`/worksheets/agent-guidelines.html`), one per student, double-sided. The run-sheet in the vault (`cp3-prep/Thursday Bug Hunt 2026-12-03`) has the names.
 
-> **Transition:** Reminders, then the S1 check.
+> **Transition:** Reminders, then the rules.
 </aside>
 
 </Slide>
@@ -53,17 +53,43 @@ This is a working session, not a demo day. Final demos are Dec 9–10, on stagin
 
 - **TONIGHT, 23:59:** Checkpoint 3, the first draft of your Learning Summary Report. Also the last day to make an artifact or change your band, except reviews (through Dec 7) and stabilization fixes (through the Dec 8 cutoff)
 - **TONIGHT:** your team's user study, written up in your team repo, with at least five participants
-- **Mon Dec 7:** Review defense 2. The last day reviews count
+- **Mon Dec 7:** Review defense 2, the last day reviews count. Also the last day to comment on PR #1320
 - **Tue Dec 8, 18:00:** the last merge to staging before final demos
-- **Wed Dec 9 and Thu Dec 10:** final demos, on staging
-- **Thu Dec 10:** Learning Summary Report
+- **Wed Dec 9 and Thu Dec 10:** final demos, on staging. Which team goes which day is on the next slide
 
 </div>
 
 <aside className="notes">
-Keep this to 60 seconds.
+Keep this to 60 seconds. Checkpoint 3 and the study write-ups get no class time today, so say plainly that they're tonight's work.
 
-> **Transition:** First, where each team's S1s stand.
+> **Transition:** First, who demos which day.
+</aside>
+
+</Slide>
+
+{/* ============================================ */}
+{/* FINAL DEMO DAYS */}
+{/* ============================================ */}
+
+<Slide>
+
+## Final demo days
+
+<div style={{fontSize: '0.8em', textAlign: 'left'}}>
+
+| | Teams, in this order |
+|---|---|
+| **Wed Dec 9 · Final Demos I** | Paper Exams, Office Hours, Usability and Permissions |
+| **Thu Dec 10 · Final Demos II & Handoff** | Cloud Workspaces, then the January 2027 handoff review with every team |
+
+Both days run on staging as it stands after the Dec 8 cutoff. Each team also shows its promotion checklist: no open S1s, its flag state, its playbook and its smoke test.
+
+</div>
+
+<aside className="notes">
+Say it now so teams can plan the rest of the week around it, and again at the end for anyone who came in late. The assignment is arbitrary, and it's final.
+
+> **Transition:** Two topics today, both about agents.
 </aside>
 
 </Slide>
@@ -76,14 +102,14 @@ Keep this to 60 seconds.
 
 # CS 4535: Software Design & Delivery
 
-## Working Session
+## Working Session: Agents, and the Bug Hunt
 
 <p style={{marginTop: '2em', fontSize: '0.8em', color: '#666'}}>
   &copy;2026 Jonathan Bell, CC-BY-SA
 </p>
 
 <aside className="notes">
-No demos today. Final demos next week show what you built, on staging, and right after them staging goes to production. Today is the time to finish what Checkpoint 3 asks for and to close what blocks the promotion.
+The two topics ask one question twice. First, what do we expect of a person who works with an agent, written down as rules for Pawtograder? Second, agents tested staging on their own last night, so what do we do with what they found, and what do they still need from us?
 
 > **Transition:** Here's what you'll be able to do after today.
 </aside>
@@ -103,93 +129,303 @@ After this session, you'll be able to:
 </p>
 
 <ol style={{fontSize: '0.75em', textAlign: 'left'}}>
+  <li>Judge a rule for working with agents by whether you could show you followed it</li>
+  <li>Reproduce an agent's bug report, and decide whether it blocks the release</li>
   <li>Say what still blocks your team's promotion, who owns it, and when it merges</li>
-  <li>Finish your team's user study write-up and your Checkpoint 3 claim</li>
-  <li>Write a smoke test that someone outside your team can run</li>
 </ol>
 
 <aside className="notes">
-Objective 1 is the S1 check. Objectives 2 and 3 are the working session.
+Objective 1 is Part 1. Objectives 2 and 3 are Part 2.
 
-> **Transition:** The check.
+> **Transition:** Part 1.
 </aside>
 
 </Slide>
 
 {/* ============================================ */}
-{/* S1 CHECK */}
+{/* PART 1: WORKING WITH AGENTS */}
 {/* ============================================ */}
 
 <Slide>
 
-## S1 check: 2 minutes per team
+## Part 1: rules for working with agents
 
-<div style={{fontSize: '0.8em', textAlign: 'left'}}>
+<div style={{fontSize: '0.75em', textAlign: 'left'}}>
 
-1. **Your open S1 issues.** Each one's owner, and the day it merges
-2. **Anything that won't make the Dec 8 cutoff,** and which flag stays off in production because of it
-3. **What you need** from another team or from Jon
+[PR #1320](https://github.com/pawtograder/platform/pull/1320/changes) proposes two files for Pawtograder:
+
+- **`CONTRIBUTING.md`:** what the person opening a PR still owns. Every claim is yours, answer in words, size it for a person, say what the agent did
+- **`AGENTS.md`:** the checks an agent runs before it opens or updates a PR
+
+If it merges, these are the rules for everyone who contributes to Pawtograder, from January on.
+
+**On the [worksheet](pathname:///worksheets/agent-guidelines.html):**
+
+1. **On your own, 7 minutes.** Mark every row K, C, ? or X, and star the two that matter most
+2. **With your team, 6 minutes.** Agree on one rule to change, and write the new wording
+3. **Whole class, 7 minutes.** The two open questions, and the rule nobody wrote yet
+
+</div>
+
+<aside className="notes">
+Hand out the worksheet. The rows are shortened; the full text is on the PR.
+
+The test for every rule is whether you could show someone that you followed it. Nobody can check a rule that you can't show. "Checked" in 1c is the definition that the other rules depend on.
+
+While they mark, walk the room and look for rows marked "?". Those rules need rewording before January.
+
+> **Transition:** After 13 minutes: the discussion.
+</aside>
+
+</Slide>
+
+<Slide>
+
+## Discuss
+
+<div style={{fontSize: '0.78em', textAlign: 'left'}}>
+
+1. **Each team:** the one rule you'd change, and your new wording
+2. **The PR's open questions.** Should "size" have a number as well as the 20-minute rule? Should the 48-hour reply rule apply to drafts?
+3. **The rule nobody wrote.** Every rule here is about agents that *write* code. What about agents that *act*: run commands, push, write to a database?
+
+**After class:** post your top change as a review comment on [PR #1320](https://github.com/pawtograder/platform/pull/1320/changes), quoting the line you'd change, by **Mon Dec 7**.
+
+</div>
+
+<aside className="notes">
+Take each team's change first, two minutes in all. For the open questions, a show of hands, then one person each way says why.
+
+Question 3 is the bridge to Part 2. Don't answer it yet: "Hold that. Last night we found out."
+
+> **Transition:** Part 2.
+</aside>
+
+</Slide>
+
+{/* ============================================ */}
+{/* PART 2: THE OVERNIGHT QA RUN */}
+{/* ============================================ */}
+
+<Slide>
+
+## Part 2: last night, eleven agents tried to break staging
+
+<Img src="/img/s33-qa-report/overview.webp" alt="Top of the QA report: Pawtograder staging QA, full report. Eleven AI test agents each took one area and tried to break staging overnight on Dec 2–3. Stats: 163 PRs merged to staging since Nov 2, 11 test areas, 112 QA personas, 3 Blockers, 18 Majors, 40 Minors, 22 of 23 re-run on video and reproduced, about 45 cents of Gemini spent." style={{width: '88%'}} />
+
+<p style={{fontSize: '0.6em'}}>
+<a href="https://share.ripley.cloud/6nfnt3m7wuf3foa4kp6wx7c2w4/">The full report</a>: every finding, with the tester's write-up, video and screenshots
+</p>
+
+<aside className="notes">
+Open the report live if the projector allows. Scroll the "By area" table so each team sees its own row.
+
+Staging has 163 PRs that production doesn't, which is most of the semester's work. Nobody can test that many by hand in a week, which is why the run happened.
+
+> **Transition:** How it was run.
+</aside>
+
+</Slide>
+
+<Slide>
+
+## How the run worked
+
+<div style={{fontSize: '0.72em', textAlign: 'left'}}>
+
+- **One agent per area,** eleven in parallel, about 2.5 hours. Each got a fresh class with an instructor, three graders and six students
+- **A real browser.** They clicked through the UI as each persona, checked results in the database read-only, and called the API directly as each persona
+- **Rules:** post nothing to GitHub, Discord or email; change nothing in the cluster; touch no production data
+- **Severity defined up front.** Blocker: data loss, wrong or lost grades, a student seeing private data, staff doing what their role forbids, a core flow unusable
+- **Then a second pass:** every Blocker and Major re-run from a clean browser and recorded. 22 of 23 reproduced
+
+**What it couldn't test:** real GitHub accept-and-push flows, real email and Discord. It also couldn't judge whether people can use what it tested.
+
+</div>
+
+<aside className="notes">
+The second pass is the part to dwell on. A finding that an agent can't reproduce from a clean browser doesn't make the list. That's the same bar as 1c on the worksheet: show the command and what it returned.
+
+"Suspected PR" in the report is each tester's best reading of the code and history. Nobody bisected it, so treat it as a lead.
+
+> **Transition:** What it found.
+</aside>
+
+</Slide>
+
+<Slide>
+
+## The verdict: don't promote yet
+
+<Img src="/img/s33-qa-report/decide-in-class.webp" alt="Decide in class. Recommendation: don't promote staging to production yet. Three confirmed Blockers: C-1, a released Forgejo assignment can't be deleted; F-1, a student can replace a graded, released paper exam by uploading a file and the gradebook drops the grade; H-1, releasing a staff-only calculated column briefly shows students a value computed from unreleased grades. Three candidate Blockers: D-3, a dropped student's push still becomes an active submission for several minutes; E-1, on a shared machine the next student lands in the previous student's Forgejo account; J-1, a student's last survey answer is lost if they reload within one second." style={{width: '82%'}} />
+
+<aside className="notes">
+There are three Blockers, one each in Cloud, Exams and the gradebook, and three Majors that might be Blockers. By the end of class each of these six has an owner and either a merge day before Dec 8 or a flag that stays off in production.
+
+> **Transition:** Two of them, up close.
+</aside>
+
+</Slide>
+
+<Slide>
+
+## What a finding looks like
+
+<div style={{display: 'flex', gap: '1.5em', alignItems: 'flex-start'}}>
+<div style={{flex: 1}}>
+<Img src="/img/s33-qa-report/f1-upload-dialog.webp" alt="A graded paper exam, 5 out of 8, offers an Upload new submission button; the student picks notes.txt." style={{width: '100%'}} />
+<p style={{fontSize: '0.55em', textAlign: 'left'}}><b>F-1 (Blocker).</b> A graded, released paper exam offers "Upload new submission." A minute after a student uploads any file, their 5/8 is gone from both gradebooks.</p>
+</div>
+<div style={{flex: 1}}>
+<Img src="/img/s33-qa-report/g1-next-in-line.webp" alt="An office-hours request page that says You're next in line, directly above Your position in the queue: 4." style={{width: '100%'}} />
+<p style={{fontSize: '0.55em', textAlign: 'left'}}><b>G-1 (Minor).</b> Office hours tells a student "You're next in line" while the same page says position 4.</p>
+</div>
+</div>
+
+<aside className="notes">
+Each finding in the report has the same parts: what happens, why it matters, root cause, the re-check, suspected PRs, screenshots, the evidence queries, and the tester's original write-up. That's a bug report that a team can act on.
+
+G-1 is rated Minor. The agent can see that the two lines disagree. Whether a student waiting in line trusts the queue after seeing that is a question for a person. That's what the Office Hours usability pass is for today.
+
+> **Transition:** And the agents made mistakes of their own.
+</aside>
+
+</Slide>
+
+<Slide>
+
+## When the testers broke things
+
+<Img src="/img/s33-qa-report/incidents.webp" alt="Incidents and disclosures. Cached git credential: a QA student's Forgejo token was saved to the test host's credential file and two pushes ran as the wrong persona; the results were thrown out and redone. Accidental real write: a probe script ran as a grader while the default Grader role briefly had gradebook rights, so its writes went through; the values were restored. Usage limit: the SSO tester stopped early. State left on staging: test data in classes 151 to 161." style={{width: '62%'}} />
+
+<aside className="notes">
+Back to question 3 from Part 1. Two of these are an agent acting as the wrong user, and an agent writing real data. We know about both only because the run reported them. Ask which rule in #1320 would have covered either one. None does today, and that gap is worth a comment on the PR.
+
+> **Transition:** Your turn.
+</aside>
+
+</Slide>
+
+{/* ============================================ */}
+{/* REPRODUCE AND FILE */}
+{/* ============================================ */}
+
+<Slide>
+
+## Your turn: reproduce and file, 33–55
+
+<div style={{fontSize: '0.68em', textAlign: 'left'}}>
+
+| Team | Findings in your area |
+|---|---|
+| **Cloud Workspaces** | **C-1** (Blocker), **D-3**, **E-1** (candidates), C-2, C-3, D-1, D-2, then the Minors |
+| **Paper Exams** | **F-1** (Blocker), F-2, then the Minors. Two of you run the Office Hours usability pass |
+| **Usability and Permissions** | **H-1** (Blocker), **J-1** (candidate), H-3, B-1, B-2, I-1, I-2 |
+| **Office Hours** | G-1 to G-6 |
+
+**For each finding:**
+1. **Reproduce it on staging,** in the dogfooding class, from the report's steps. Use a bug-bash account (password in Discord)
+2. **Reproduced:** file one issue. Title it like `[S1] [team:paper-exams] <symptom> (QA F-1)`, link the finding, and set severity and owner
+3. **Not reproduced:** say so in an issue too, with what you tried. That's a finding as well
+
+</div>
+
+<aside className="notes">
+H-2, K-1, J-2 and I-3 are Jon's.
+
+You set the severity on the issue. The report's Blocker/Major/Minor scale doesn't map onto our S1/S2/S3. Decide S1 by Monday's test: would you ship this to a real course next week?
+
+Start with the bold ones. A Blocker that reproduces gets an owner now, and its fix can start before 55.
+
+Some findings are security problems. Describe the symptom in the issue. Send the step-by-step exploit to Jon privately.
+
+> **Transition:** The usability pass, for the people running it.
+</aside>
+
+</Slide>
+
+<Slide>
+
+## Office Hours usability: what the agents couldn't judge
+
+<div style={{fontSize: '0.7em', textAlign: 'left'}}>
+
+Two windows: a bug-bash student in one, a bug-bash TA in the other. Do each task and watch both screens.
+
+1. As a student, join the queue. Can you tell where you are in line, and how long it'll take?
+2. As the TA, find the next student and start helping. Does the student's screen change without a refresh?
+3. As the student, get stuck mid-help. Can you say so, or ask for someone else?
+4. As the TA, end the help. What does the student see? Can the TA find the request again later?
+5. A second student joins while the first is being helped. Does each student's position make sense?
+6. As a student who has never used it, find the office-hours schedule.
+
+**File** `[UX] [team:office-hours] <what the user couldn't do>`: the task, the account, what you expected, what happened, a screenshot, and how far you got. No fixes today.
+
+</div>
+
+<aside className="notes">
+The agents checked whether office hours works. This pass checks whether people can use it. The Office Hours team triages these at 55: an S2 they can fix by Dec 8 is a stabilization fix, and the rest are labeled `deferred` and start the January handoff.
+
+> **Transition:** At 55, decide.
+</aside>
+
+</Slide>
+
+{/* ============================================ */}
+{/* DECIDE */}
+{/* ============================================ */}
+
+<Slide>
+
+## Decide in class, 55–62
+
+<div style={{fontSize: '0.78em', textAlign: 'left'}}>
+
+For each Blocker and candidate Blocker in your area:
+
+1. **Did it reproduce?** Link the issue
+2. **Raise it or accept it.** Raised means S1. Accepted means S2, with a follow-up issue
+3. **Every S1:** its owner, and the day it merges, no later than Tue Dec 8, 18:00. If it can't make it, which flag stays off in production
+
+Then: how many other findings you filed, and how many didn't reproduce.
 
 </div>
 
 <p style={{fontSize: '0.7em', textAlign: 'left', marginTop: '1em', color: '#555'}}>
-Order: Cloud Workspaces, Paper Exams, Office Hours, Usability and Permissions.
+Order: Cloud Workspaces, Paper Exams, Usability and Permissions, Office Hours.
 </p>
 
 <aside className="notes">
-Ask for the issue list filtered to `S1`, not a description. Write down every S1 without a merge day, and every flag that will stay off.
+Write down every S1 without a merge day, and every flag that will stay off. Those go in Monday's 1:1s.
 
-> **Transition:** The rest of the hour is yours.
+If C-1, F-1 or H-1 has no fix by Dec 8, the promotion waits or that feature's flag stays off in production. Say that plainly.
+
+> **Transition:** Final demo days.
 </aside>
 
 </Slide>
 
 {/* ============================================ */}
-{/* WORKING SESSION */}
+{/* FINAL DEMO DAYS */}
 {/* ============================================ */}
 
 <Slide>
 
-## Working session: in this order
+## Final demo days
 
-<div style={{fontSize: '0.78em', textAlign: 'left'}}>
+<div style={{fontSize: '0.8em', textAlign: 'left'}}>
 
-1. **Study sessions, if your team still has fewer than five participants** (next slide)
-2. **Your team's study write-up,** due tonight
-3. **Your Checkpoint 3 draft,** `README.md` committed tonight. Ask Jon if you aren't sure a link counts
-4. **Your S1s, then your S2s,** each a `stabilization` PR with a test and a staging check
-5. **Your promotion checklist** for final demos: flag state, playbook, and a smoke test written so someone outside your team can run it
+| | Teams, in this order |
+|---|---|
+| **Wed Dec 9 · Final Demos I** | Paper Exams, Office Hours, Usability and Permissions |
+| **Thu Dec 10 · Final Demos II & Handoff** | Cloud Workspaces, then the January 2027 handoff review with every team |
 
-</div>
-
-<aside className="notes">
-Study and Checkpoint 3 come first because they're due tonight. S1s have until Tuesday's cutoff.
-
-Jon circulates. Go first to anyone with Checkpoint 3 questions. Tonight is the last day to make an artifact, so a question answered now still helps.
-
-> **Transition:** For teams still short on participants.
-</aside>
-
-</Slide>
-
-<Slide>
-
-## Still short of five participants? Run sessions now, 10–32
-
-<div style={{fontSize: '0.78em', textAlign: 'left'}}>
-
-Same format as Monday: 10 minutes, a P-number and a role, think-aloud, you don't help, then a debrief.
-
-**Your participant must not have used your flow yet.** That rules out anyone who tested your flow in Monday's bug bash or was already one of your participants.
-
-The write-up says the date, that the participant was a classmate, and the role they played.
+Both days run on staging as it stands after the Dec 8 cutoff. Each team also shows its promotion checklist: no open S1s, its flag state, its playbook and its smoke test.
 
 </div>
 
 <aside className="notes">
-In Monday's bug bash, Cloud tested Exams, Exams tested Office Hours, Office Hours tested Usability, and Usability tested Cloud. Cloud's participants therefore come from Exams or Office Hours, Usability's from Cloud or Exams, Exams' from Office Hours or Usability, and Office Hours' from Cloud or Usability.
-
-Ten minutes off their own work is the price of the other teams doing the same for them on Monday.
+The assignment is arbitrary, and it's final. Three teams share Wednesday, so each gets about 17 minutes including questions. Hold teams to time. Cloud gets more time on Thursday, before the handoff review.
 
 > **Transition:** What's next.
 </aside>
@@ -217,13 +453,15 @@ Your Checkpoint 3 feedback comes back by Monday. The workshop turns it into the 
 **Before then:**
 
 - **Tonight, 23:59:** Checkpoint 3 and your team's study write-up
+- **Mon Dec 7:** your comment on PR #1320
 - **Tue Dec 8, 18:00:** your S1s merged, the last merge before final demos
-- **Wed Dec 9 and Thu Dec 10:** final demos, on staging, with your promotion checklist
+- **Wed Dec 9:** Paper Exams, Office Hours, Usability and Permissions demo
+- **Thu Dec 10:** Cloud Workspaces demos, then the handoff review
 
 </div>
 
 <aside className="notes">
-Students should leave with Checkpoint 3 either submitted or planned for tonight, and every open S1 with an owner and a merge day.
+Students should leave with every Blocker and candidate in their area reproduced or refuted, filed and owned; every S1 with a merge day; and Checkpoint 3 planned for tonight.
 </aside>
 
 </Slide>

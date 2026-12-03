@@ -625,10 +625,11 @@
         "2026-12-03"
       ],
       "topics": [
-        "S1 check, 2 minutes per team",
-        "S1 fixes, study sessions for teams still short of five, study write-ups, Checkpoint 3"
+        "Working with agents: marking up the draft contributor rules (pawtograder/platform #1320)",
+        "AI-assisted bug hunt: reproducing and filing the overnight QA run's findings, plus an Office Hours usability pass",
+        "Each Blocker: a fix merged by the Dec 8 cutoff, or a flag that stays off"
       ],
-      "notes": "Checkpoint 3 due · working session, not a demo day (final demos are Dec 9–10), so attendance counts once",
+      "notes": "Checkpoint 3 due · working session, not a demo day (final demos are Dec 9–10), so attendance counts once · final demo days announced",
       "materials": {
         "slides": "/lecture-slides/s33-working-session"
       }
@@ -657,7 +658,7 @@
         "2026-12-09"
       ],
       "topics": [
-        "Teams 1–3 final demos"
+        "Final demos: Paper Exams, Office Hours, Usability and Permissions"
       ],
       "materials": {
         "slides": "/lecture-slides/s35-final-demos-1"
@@ -670,7 +671,7 @@
         "2026-12-10"
       ],
       "topics": [
-        "Teams 4–6 final demos",
+        "Final demo: Cloud Workspaces",
         "January 2027 handoff review"
       ],
       "materials": {

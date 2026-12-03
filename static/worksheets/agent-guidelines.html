@@ -1,0 +1,133 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CS 4535: Working with Agents, Draft Rules Markup</title>
+<style>
+  :root { --ink: #111; --rule: #333; --muted: #555; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    margin: 0 auto;
+    padding: 12mm 12mm;
+    max-width: 210mm;
+    background: #fff;
+  }
+  header { border-bottom: 2px solid var(--rule); padding-bottom: 6px; margin-bottom: 8px; }
+  h1 { font-size: 15pt; margin: 0 0 2px; letter-spacing: .01em; }
+  h2 { font-size: 11pt; margin: 8px 0 4px; }
+  .sub { font-size: 9pt; color: var(--muted); margin: 0; }
+  .names { margin: 8px 0 8px; font-size: 10pt; }
+  .names .line {
+    display: inline-block;
+    border-bottom: 1.5px solid var(--rule);
+    width: 70mm; height: 8mm; vertical-align: bottom; margin-left: 6px;
+  }
+  .howto { font-size: 8.3pt; color: var(--muted); margin: 0 0 8px; line-height: 1.45; }
+  .key { font-size: 8.6pt; border: 1.2px solid var(--rule); padding: 4px 7px; margin: 0 0 8px; line-height: 1.5; }
+  .key b { font-family: system-ui, sans-serif; }
+  table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+  th, td { border: 1.2px solid var(--rule); vertical-align: top; }
+  th {
+    font-size: 8.2pt; text-align: left; padding: 3px 5px;
+    background: #f2f2f2; font-weight: bold;
+  }
+  td { padding: 2px 4px; font-size: 8.2pt; line-height: 1.27; }
+  td.id { font-weight: bold; font-size: 9pt; text-align: center; }
+  td.mark { text-align: center; font-family: system-ui, sans-serif; font-size: 8pt; color: var(--muted); letter-spacing: .06em; white-space: nowrap; }
+  td.notes { height: 10mm; }
+  col.c0 { width: 5%; } col.c1 { width: 57%; } col.c2 { width: 10%; } col.c3 { width: 28%; }
+  tr { break-inside: avoid; }
+  code { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 7.8pt; }
+  .question { margin-top: 7px; border: 1.2px solid var(--rule); height: 25mm; padding: 3px 5px; font-size: 8.8pt; font-weight: bold; break-inside: avoid; }
+  .question span { font-weight: normal; color: var(--muted); font-size: 7.8pt; display: block; }
+  .pagebreak { break-before: page; }
+  footer { margin-top: 10px; font-size: 8pt; color: var(--muted); line-height: 1.5; border-top: 1px solid #bbb; padding-top: 6px; }
+  @media print {
+    body { padding: 9mm 10mm; }
+    .noprint { display: none !important; }
+  }
+  .noprint {
+    margin: 0 0 12px; padding: 7px 9px; border: 1px dashed #999;
+    font-family: system-ui, sans-serif; font-size: 9pt; color: #444; border-radius: 5px;
+  }
+</style>
+
+<p class="noprint"><strong>Print this page.</strong> One copy per student, double-sided, 100% scale, no "fit to page".</p>
+
+<header>
+  <h1>Working with Agents: mark up the draft rules</h1>
+  <p class="sub">CS 4535: Software Design &amp; Delivery | Working session | Thu Dec 3, 2026 | Draft: <code>pawtograder/platform</code> PR #1320</p>
+</header>
+
+<div class="names"><strong>Name:</strong><span class="line"></span></div>
+
+<p class="howto">
+PR #1320 proposes two files for Pawtograder: <code>CONTRIBUTING.md</code>, the rules for people, and a checklist at the top of <code>AGENTS.md</code>, the checks an agent runs before it opens or updates a PR. Below, each rule is shortened to one row. The full text is on the PR. Read each row as a contributor who would be held to it from January. Circle one mark, and use the notes column for the change you'd make, or for a time this semester when the rule would have mattered.
+</p>
+
+<div class="key">
+<b>K</b> keep as written &nbsp;·&nbsp; <b>C</b> keep, but change it (write how) &nbsp;·&nbsp; <b>?</b> unclear: I couldn't tell whether I'd followed it &nbsp;·&nbsp; <b>X</b> cut it &nbsp;·&nbsp; Star the <b>two</b> rows that matter most.
+</div>
+
+<h2>CONTRIBUTING.md: rules for people</h2>
+
+<table>
+  <colgroup><col class="c0"><col class="c1"><col class="c2"><col class="c3"></colgroup>
+  <tr><th>#</th><th>Rule (shortened)</th><th>Mark</th><th>Notes</th></tr>
+
+  <tr><td class="id">1a</td><td><b>Every claim in your PR is yours.</b> "Tests pass" means you ran them on this branch, and the PR shows the command and the result. "No new type errors" means you ran <code>npx tsc --noEmit</code>.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+  <tr><td class="id">1b</td><td>If the PR cites users, TAs or interviews, link the notes. If an agent reviewed your change, say an agent did. Don't call it "a review."</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+  <tr><td class="id">1c</td><td>A claim is <b>checked</b> when you can show the command you or an agent ran, or the page you clicked through, and what it returned.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+
+  <tr><td class="id">2a</td><td><b>Look outside your own PR.</b> Before you pick a migration version, check the newest on <code>staging</code> and the migrations in every open PR.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+  <tr><td class="id">2b</td><td>If your PR touches a migration, table, RLS policy or shared file that another open PR also touches, comment on that PR and link yours. Merge <code>staging</code> in and keep CI green.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+
+  <tr><td class="id">3a</td><td><b>Answer in words.</b> A review thread is answered when you reply on it: the commit that fixes it, or why you won't change it. A silent push isn't an answer, and neither is resolving without a reply.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+  <tr><td class="id">3b</td><td>Authors and reviewers both answer within <b>48 hours</b>. For a reviewer, the review request is the question. "I need a day on this one" counts.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+  <tr><td class="id">3c</td><td><b>Agents answer agents; people answer people.</b> Your agent may reply to bot reviewers on its own. A reply to a human reviewer comes from you: draft it with an agent if you like, but edit it until you'd stand behind every word.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+  <tr><td class="id">3d</td><td>If you requested changes, come back after the author replies. Re-request a review only after you've pushed a fix or replied on every open thread.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+
+  <tr><td class="id">4a</td><td><b>Size it for a person.</b> A reviewer should be able to read your PR in one sitting, about <b>20 minutes</b>. If it's bigger, split it into a stack.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+  <tr><td class="id">4b</td><td>Include documentation that explains the overall shape of the change and its architectural decisions. Draft means not ready, so don't leave a draft sitting for weeks.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+
+  <tr><td class="id">5a</td><td><b>Talk before you change someone else's work.</b> If your agent's output changes a teammate's design or reopens a settled decision, talk to that person first.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+  <tr><td class="id">5b</td><td>Check your agent's output yourself before anyone else reads it. Don't ask teammates to run it through their agents. Design proposals go in a PR against the design doc, not as a PDF in chat.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+
+  <tr><td class="id">6</td><td><b>Say what the agent did.</b> Start every review with an Agent line: what the agent did, and what you checked yourself.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+
+  <tr><td class="id">7a</td><td><b>If writing doesn't settle it, talk.</b> A concern still open after one round of written replies goes to a short conversation, within two working days, about 15 minutes.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+  <tr><td class="id">7b</td><td>In it, the author shows the reviewer what they checked and how, which PRs it touches, and why it's the size it is. Afterwards the author posts a two- or three-line summary on the thread.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+</table>
+
+<h2 class="pagebreak">AGENTS.md: checks the agent runs before it opens or updates a PR</h2>
+
+<table>
+  <colgroup><col class="c0"><col class="c1"><col class="c2"><col class="c3"></colgroup>
+  <tr><th>#</th><th>Check (shortened)</th><th>Mark</th><th>Notes</th></tr>
+  <tr><td class="id">A0</td><td>Report what you found in the PR description, and <b>never report a result you didn't produce in this session.</b></td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+  <tr><td class="id">A1</td><td><b>Migration version.</b> Pick a version later than the newest on <code>staging</code> and unused by any open PR. A command lists versions that two different files share.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+  <tr><td class="id">A2</td><td><b>Tests you claim.</b> Run every test the PR description says passes, and paste the command and its summary line.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+  <tr><td class="id">A3</td><td><b>Type check and lint.</b> Run them and report any new errors.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+  <tr><td class="id">A4</td><td><b>Overlapping PRs.</b> List the open PRs that touch the same files, under "Touches."</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+  <tr><td class="id">A5</td><td><b>Size.</b> If a reviewer couldn't read the diff in about 20 minutes, stop and propose a stack.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+  <tr><td class="id">A6</td><td><b>Review threads.</b> Reply to bot reviewers and resolve their threads. For a human reviewer, draft the reply and leave it for your human to edit and post. Never post, resolve or submit a review on your human's behalf.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+  <tr><td class="id">A7</td><td><b>Escalate, don't loop.</b> If a human's concern is still open after one round, don't draft another reply. Tell your human to set up a call.</td><td class="mark">K C ? X</td><td class="notes"></td></tr>
+</table>
+
+<h2>Questions</h2>
+
+<div class="question">1. The PR asks: should "size" have a number, such as lines changed, as well as the 20-minute rule? If so, what number?
+<span>Think of the largest PR you reviewed this semester. Could you read it in 20 minutes?</span></div>
+
+<div class="question">2. The PR asks: should the 48-hour reply rule apply to drafts?
+<span>Say yes or no, and what a reviewer of a draft is waiting for.</span></div>
+
+<div class="question">3. Which rule did you break at least once this semester? What would it have taken for you to follow it?
+<span>Be specific: the PR, and what happened.</span></div>
+
+<div class="question">4. Every rule above is about agents that <i>write</i> code. Last night's QA agents <i>acted</i> on staging: one pushed as the wrong user because of a cached git credential, and one wrote real gradebook values when a role briefly had extra rights. Which rule here, if any, covers that? Write the rule you'd add.
+<span>See the "Ops &amp; incidents" section of the QA report.</span></div>
+
+<footer>
+After class: post your top change as a review comment on PR #1320, quoting the line you'd change, by <b>Mon Dec 7</b>, when the PR's comment period closes.
+</footer>
