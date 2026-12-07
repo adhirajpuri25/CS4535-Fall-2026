@@ -23,7 +23,7 @@ There is no TA in this course. A pull request on Pawtograder gets read by a clas
 2. **Make at least two of the six [outside your team](#outside-your-team).**
 3. **Answer every review thread on your own PRs within 48 hours.** "I need a day on this one" counts as an answer.
 4. **Do [Code Review 1](#code-review-1)** between Fri Oct 30 and Mon Nov 2. It gives you two of the six, and one of the two outside your team.
-5. **[Defend a review in person](#review-defense)** on Mon Nov 16 and again on Mon Dec 7. Jon picks which one. By Nov 16, at least one of your reviews has to ask for a change.
+5. **[Defend a review in person](#review-defense)** on Mon Nov 16. Jon picks which one. By Nov 16, at least one of your reviews has to ask for a change.
 6. **Keep a list of links to your reviews.** Checkpoints 2 and 3 ask for it, and so does the Learning Summary Report.
 
 That's Pass. For **Credit**, at least three of your reviews have to [change the code](#grading). One of the five **Distinction** options is a [checklist entry](#adding-an-entry) you propose.
@@ -160,7 +160,7 @@ Generated reviews are easy to spot. They comment on every file at the same depth
 
 ### Review defense {#review-defense}
 
-**When:** Mon Nov 16 (Integration Session II) and Mon Dec 7 (Retro and Learning Summary Workshop), in the room.
+**When:** Mon Nov 16 (Integration Session II), in the room. The second defense planned for Dec 7 didn't run.
 
 Jon picks one of your reviews on the spot, from any you've written so far, and puts the thread on the projector. Your laptop is closed and there's no agent. In about two minutes, you answer three questions:
 
@@ -174,9 +174,8 @@ The defense is always of a **requested change**. Asking for something to be remo
 
 If you can't defend the review, it doesn't count toward the six or toward Credit, and the next pick comes from your other reviews. Any review can be picked, so post only reviews you could stand up and defend.
 
-- **No requested change by Nov 16** counts as a failed defense. Write one before Dec 7 and defend it then.
-- **A failed defense on Dec 7** can be made up at Final Demos (Wed Dec 9 or Thu Dec 10), by defending a different review Jon picks. That's the last chance, because no new reviews count after Dec 7.
-- **If you miss a defense day,** come to office hours within a week and defend a review Jon picks. A Dec 7 make-up has to happen by Dec 10. Nov 16 is an integration session, so missing it without arranging it in advance also [counts as two absences](/syllabus#participation).
+- **No requested change by Nov 16** counts as a failed defense.
+- **If you missed Nov 16,** come to office hours within a week and defend a review Jon picks. Nov 16 is an integration session, so missing it without arranging it in advance also [counts as two absences](/syllabus#participation).
 
 ## Grading {#grading}
 
@@ -186,7 +185,7 @@ Continuous, from GitHub. There's nothing to submit except the Code Review 1 link
 |---|---|---|
 | **Pass** | At least 6 substantive reviews, 2 of them outside your team | The links you give at checkpoints, read on GitHub |
 | **Pass** | Review on your own PRs answered, no thread left dead | The threads on your PRs, across the term |
-| **Pass** | Every review meets [what you answer for](#accountability), and you can defend the one we pick | The Agent line on each review, and the [defense](#review-defense) on Nov 16 and Dec 7 |
+| **Pass** | Every review meets [what you answer for](#accountability), and you can defend the one we pick | The Agent line on each review, and the [defense](#review-defense) on Nov 16 |
 | **Credit** | At least 3 reviews where your comment changed the code | The comment, then the commit or linked issue that followed it |
 | **Distinction**, one of five options | A checklist entry you proposed, with its citation | Your PR against this file |
 
@@ -214,4 +213,4 @@ Six approvals reading "LGTM." An approval that praises a PR for its test count. 
 | Checkpoint 2: your review links so far | Thu Nov 5 |
 | Integration Session II, review defense 1 | Mon Nov 16 |
 | Checkpoint 3: your review links so far | Thu Dec 3 |
-| Review defense 2, then the last day reviews count | Mon Dec 7 |
+| Last day reviews count | Mon Dec 7 |

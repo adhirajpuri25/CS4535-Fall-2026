@@ -1,0 +1,241 @@
+---
+sidebar_position: 34
+title: "Course Retrospective"
+image: /img/lectures/s34-retro.webp
+---
+
+import RevealJS, { Slide } from '@site/src/components/RevealJS';
+import Img from '@site/src/components/Img';
+import PollSlide from '@site/src/components/PollSlide';
+
+<RevealJS transition="slide">
+
+{/* ============================================ */}
+{/* COVER IMAGE */}
+{/* ============================================ */}
+
+<Slide>
+
+  <Img
+    src="/img/lectures/s34-retro.webp"
+    prompt="Split scene in a harbor at dusk. LEFT: a small scout ship has just come back from a long voyage. Its crew of about a dozen sailors lines up on the dock beside a row of five small wooden barrels, each with a handwritten paper note pinned to its side. Each sailor drops a brass token into the barrel they choose, and one barrel is overflowing with tokens while the others hold only a few. RIGHT: a large fleet of tall ships waits at the harbor mouth, many sails and many crews, and the scout ship's captain hands a rolled sea chart to a captain from the fleet who has rowed up to the dock. Warm amber lantern light on the scout crew, the barrels and the tokens, cool teal and blue tones on the water, the evening sky and the waiting fleet. 8-bit lo-fi pixel art, retro game aesthetic, clean outlines, 16:9 landscape. Top banner reads Course Retrospective. Tagline reads Chart it for the next fleet. Bottom text reads CS 4535: Software Design and Delivery."
+    alt="A small ship's crew on a dock dropping brass tokens into labeled barrels, one overflowing, while their captain hands a sea chart to the captain of a large waiting fleet."
+  />
+
+<aside className="notes">
+**Session:** Mon Dec 7 · Course Retrospective
+
+The last regular session before final demos: an anonymous retro on the course, on paper, then a Poll Everywhere vote on what to change. Review defense 2 doesn't run.
+
+**Arc (65 min):**
+- 0–3: reminders
+- 3–5: title and objectives
+- 5–19: the worksheet, silent, laptops closed
+- 19–24: the **Change** poll: post your 4b, then upvote
+- 24–45: discuss the top items
+- 45–50: the **Keep** poll
+- 50–53: up next. Any time left over goes to demo prep.
+
+**Before class:**
+- Print the retro worksheet, double-sided, 15 copies: `retro-worksheet/retro-worksheet-v4.pdf` in the vault.
+- Bring pens.
+- Set up both Poll Everywhere activities and post the eight seeds to **Change**. The full spec is `retro-worksheet/pollev-plan.md` in the vault.
+- Test the poll from a phone: join, post and upvote without being asked for a name.
+
+> **Transition:** Reminders first.
+</aside>
+
+</Slide>
+
+{/* ============================================ */}
+{/* REMINDERS */}
+{/* ============================================ */}
+
+<Slide>
+
+## Reminders
+
+<div style={{fontSize: '0.8em', textAlign: 'left'}}>
+
+- **BACK:** Checkpoint 3 feedback, on your Learning Summary Report submission in Pawtograder
+- **TODAY:** anything your feedback lists under "By Mon Dec 7." Also the last day reviews count, and the last day to comment on PR #1320. There's no review defense today
+- **Tue Dec 8, 18:00:** the last merge to staging before final demos
+- **Wed Dec 9 and Thu Dec 10:** final demos, on staging
+- **Thu Dec 10, 23:59:** Learning Summary Report, with the reflection
+
+</div>
+
+<aside className="notes">
+Keep this to 60 seconds. If anyone asks about the review defense: Nov 16 stands, and every review written through today still counts. The poll is where to say what should change about the defenses, and your post is already on it.
+
+> **Transition:** What today is for.
+</aside>
+
+</Slide>
+
+{/* ============================================ */}
+{/* TITLE */}
+{/* ============================================ */}
+
+<Slide>
+
+# CS 4535: Software Design & Delivery
+
+## Course Retrospective
+
+<p style={{marginTop: '2em', fontSize: '0.8em', color: '#666'}}>
+  &copy;2026 Jonathan Bell, CC-BY-SA
+</p>
+
+<aside className="notes">
+The last time the whole class is in one room without a demo to run. What you write today shapes this course and CS 4530, which is likely to adopt more of it.
+
+> **Transition:** Here's what you'll leave with.
+</aside>
+
+</Slide>
+
+{/* ============================================ */}
+{/* LEARNING OBJECTIVES */}
+{/* ============================================ */}
+
+<Slide>
+
+## Learning Objectives
+
+<p style={{fontSize: '0.85em', textAlign: 'left'}}>
+After this session, you'll be able to:
+</p>
+
+<ol style={{fontSize: '0.75em', textAlign: 'left'}}>
+  <li>Name the calls this term that you made yourself, the ones you left to an agent, and which ones a course should make students practice</li>
+  <li>Argue for one change to this course, and say whether it would still work with 300 students and TAs</li>
+</ol>
+
+<aside className="notes">
+About 14 minutes on paper, then the rest on the poll and the discussion.
+
+> **Transition:** Laptops closed.
+</aside>
+
+</Slide>
+
+{/* ============================================ */}
+{/* THE WORKSHEET                                */}
+{/* ============================================ */}
+
+<Slide>
+
+## The calls only you could make
+
+<div style={{fontSize: '0.75em', textAlign: 'left'}}>
+
+**Laptops closed.** The sheet is anonymous and isn't graded, so don't put your name on it.
+
+**On the worksheet, 14 minutes, silently:**
+
+1. **Page 1, about 6 minutes.** For each call, circle who made it: **M** (you), **A** (the agent, or nobody) or **—** (never came up). Then circle whether a course should make students practice it without the agent: **Yes**, **?** or **No**. Star the one call that changed how you work most
+2. **Page 2, about 8 minutes.** The story behind your starred call, an ownership check at scale, then keep and change
+
+Name the Game Day, PR, review or session you have in mind. "Game Days were useful" tells me nothing. "Asking for the exact error text in Game Day 2" does.
+
+</div>
+
+<aside className="notes">
+Hand out the worksheets and pens. Say it plainly: anonymous and not graded. It's for this course, for CS 4530 (3–5 sections, 200–500 students), and for the earlier Khoury courses.
+
+Two-minute warning at minute 12 of the write, so everyone reaches 4a and 4b on page 2. Those are what they'll post to the poll.
+
+> **Transition:** At 14 minutes: phones out, the poll.
+</aside>
+
+</Slide>
+
+{/* ============================================ */}
+{/* POLL                                         */}
+{/* ============================================ */}
+
+<Slide>
+
+## What should change before CS 4530 adopts this?
+
+<PollSlide
+  username="jbell"
+  bottomText="Post your 4b first, in a sentence or two. Then upvote the posts you most want to discuss."
+/>
+
+<aside className="notes">
+Activate **Change**. Five minutes. Your eight seeds are already up, with the review-defense one first. Read new posts aloud as they arrive, and point out duplicates: "that's the same as the third one, vote there."
+
+Seeds collect votes from the first second, so if a student's post ties with a seed, discuss the student's post.
+
+> **Transition:** At 5 minutes: show the results, sorted by votes.
+</aside>
+
+</Slide>
+
+<Slide>
+
+## Discuss
+
+<div style={{fontSize: '0.78em', textAlign: 'left'}}>
+
+For each of the top posts:
+
+1. **What would you put in its place?**
+2. **Would that work in CS 4530,** with 300 students across several sections and TAs judging?
+
+</div>
+
+<aside className="notes">
+About 20 minutes, so you'll get through four or five posts. If the top three are all one topic, such as reviews, skip ahead so the discussion covers more than one thing.
+
+If the discussion runs short, go to page 1 by show of hands. Which call did most of you leave to the agent but rate **Yes**, worth practicing? Then the rows the Checkpoint 3 drafts kept tripping on: "Did a user change what we built?" and "Can I defend this design to a person?" If most of the room circled "—" on the second, nobody questioned their design. That's a gap in how the course is built.
+
+If Game Days come up: in Game Day 1, every student could see one classmate's regraded score, and nobody flagged it. Ask why.
+
+At minute 45, activate **Keep** on the same link: "Post your 4a, then upvote." Read the top two or three aloud and ask which one the room would defend.
+
+Collect the sheets face down. Export both activities to `retro-worksheet/` in the vault after class.
+
+> **Transition:** Up next.
+</aside>
+
+</Slide>
+
+{/* ============================================ */}
+{/* UP NEXT */}
+{/* ============================================ */}
+
+<Slide>
+
+## Up Next
+
+<div style={{fontSize: '0.85em', textAlign: 'left'}}>
+
+**Wed Dec 9: Final Demos I**
+
+Paper Exams, then Office Hours, on staging. Usability and Permissions and Cloud Workspaces demo Thursday. Each team gives a 10-minute summary, then a student from another team drives a 10-minute demo.
+
+</div>
+
+<div style={{fontSize: '0.75em', textAlign: 'left', marginTop: '1em'}}>
+
+**Before then:**
+
+- **Today:** your "By Mon Dec 7" fixes, any last review, and your comment on PR #1320
+- **Tue Dec 8, 18:00:** your S1s merged, the last merge before final demos
+- **Your demo script:** the steps, the accounts the driver signs in with, and the demo class to use
+- **Thu Dec 10, 23:59:** Learning Summary Report
+
+</div>
+
+<aside className="notes">
+Thank them for the retro. Say what happens to it: you'll read every sheet and every post before deciding what CS 4530 adopts.
+
+> **Transition:** See you Wednesday.
+</aside>
+
+</Slide>
+
+</RevealJS>

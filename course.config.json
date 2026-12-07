@@ -636,20 +636,18 @@
     },
     {
       "lectureId": "s34-retro",
-      "title": "Retro, Postmortem & Learning Summary Workshop",
+      "title": "Course Retrospective",
       "dates": [
         "2026-12-07"
       ],
       "topics": [
-        "Semester retrospective",
-        "Writing the Learning Summary Report",
-        "Reflection prompts",
-        "Review defense 2: same format as Nov 16"
+        "Semester retrospective: the calls only you could make (anonymous, on paper)",
+        "What CS 4530 should keep and change: a Poll Everywhere vote, then discussion"
       ],
       "materials": {
         "slides": "/lecture-slides/s34-retro"
       },
-      "notes": "Semester retrospective · Learning Summary Report workshop · Review defense 2, same format as Nov 16; the last day reviews count. A failed Dec 7 defense is made up at Final Demos (Dec 9 or 10) with a different review"
+      "notes": "Semester retrospective · Checkpoint 3 feedback back · Last day reviews count and last day to comment on PR #1320. No review defense"
     },
     {
       "lectureId": "s35-final-demos-1",
@@ -812,7 +810,7 @@
       "type": "project",
       "assignedDate": "2026-09-17",
       "dueDate": "2026-12-10",
-      "notes": "Continuous, from GitHub history; nothing to submit. Pass: at least 6 substantive reviews, at least 2 outside your team, each starting with an Agent line and defensible in person (review defenses Mon 11/16 and Mon 12/7), and every comment on your own PRs answered within 48h. Credit: 3 reviews where your comment changed the code. One Distinction option: a checklist entry you proposed.",
+      "notes": "Continuous, from GitHub history; nothing to submit. Pass: at least 6 substantive reviews, at least 2 outside your team, each starting with an Agent line and defensible in person (review defense Mon 11/16), and every comment on your own PRs answered within 48h. Credit: 3 reviews where your comment changed the code. One Distinction option: a checklist entry you proposed.",
       "url": "/docs/assignments/code-review"
     },
     {

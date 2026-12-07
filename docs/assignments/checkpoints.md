@@ -172,7 +172,7 @@ Checkpoint 3 is the first draft of your [Learning Summary Report](./learning-sum
 
 Dec 3 is the last day to change your target band, and the last day to make an artifact. If you can't link an artifact to a requirement on Dec 3, it's too late to make one. There are two exceptions:
 
-- **Reviews** count through Review defense 2 on Mon Dec 7.
+- **Reviews** count through Mon Dec 7.
 - **Stabilization fixes** count if they merge by the Dec 8, 18:00 cutoff. If one merges after Dec 3, add it to your report by Dec 10. Checkpoint 3 feedback won't cover it, so it's checked with the final report.
 
 **The team should be able to show:**

@@ -61,7 +61,7 @@ Where you have a choice, link the public artifact: the PR, the review comment, o
 
 **No new artifacts after Dec 3.** Between Dec 3 and Dec 10 you can point to a different artifact, as long as it existed on Dec 3. There are two exceptions:
 
-- **Reviews** written through Review defense 2 on Mon Dec 7 count.
+- **Reviews** written through Mon Dec 7 count.
 - **Stabilization fixes** count if they merged by the Tue Dec 8, 18:00 cutoff. If you linked an open issue at Checkpoint 3, link the merged PR now. See [Stabilization](./checkpoints.md#stabilization) for what a fix counts toward.
 
 Link your own work. For a team artifact, such as the user study, a design note, or a playbook, say which part was yours. We check against the git history and the PR records. If two teammates claim the same commit, we'll ask both of them about it.
@@ -82,7 +82,7 @@ Use gh (I'm logged in). Look in:
 - pawtograder/platform: PRs I authored (with merge dates), PRs I reviewed, issues I filed
   or triaged, and stabilization issues I worked on.
 - neu-cs4535/fa26-handout-hw1-onboarding: my onboarding PR.
-- neu-se/CS4535-Fall-2026: my reading presentation pre-read, and any code review
+- neu-se/CS4535-Fall-2026: my reading presentation slides, and any code review
   checklist entry I proposed.
 - My team's repo in neu-cs4535: design notes or ADRs I wrote, and the user study write-up.
 
@@ -160,7 +160,7 @@ Open a regrade request in Pawtograder within **7 days** of receiving your grade.
 | Learning Summary Report repo opens | Mon Nov 30 |
 | **Checkpoint 3: draft committed (everything but the reflection). Last day to change your band or make an artifact** | **Thu Dec 3, 23:59** |
 | Checkpoint 3 feedback back, and the Learning Summary Report workshop in class | Mon Dec 7 |
-| Review defense 2: last day reviews count | Mon Dec 7 |
+| Last day reviews count | Mon Dec 7 |
 | Last stabilization merge before final demos | Tue Dec 8, 18:00 |
 | Final demos, on staging | Wed Dec 9 and Thu Dec 10 |
 | **Learning Summary Report committed** | **Thu Dec 10, 23:59** |
