@@ -170,6 +170,8 @@ export interface LectureMapping {
   /** Optional materials/resources for this lecture */
   materials?: {
     slides?: string;
+    /** Student presentation decks for the session, one link each, shown under the title */
+    presentations?: { label: string; url: string }[];
     recording?: string;
     additionalReading?: string[];
     code?: string[];

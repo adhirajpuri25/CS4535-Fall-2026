@@ -113,7 +113,9 @@ A monologue with a question mark at the end is not facilitation.
 | | |
 |---|---|
 | **Pre-read**, one page | Posted to the course Discord by **10:30 Monday**, 48 hours before your session |
-| **Slides or artifact** | Committed to `pawtograder/cs4535-public-resources` within **48 hours after** your session, so the room can go back to it |
+| **Slides or artifact** | A PR to [`neu-se/CS4535-Fall-2026`](https://github.com/neu-se/CS4535-Fall-2026) within **48 hours after** your session, so the room can go back to it |
+
+**Committing your slides.** One of the pair opens a PR that adds a single file, `static/reading-presentations/r<N>-<short-name>/slides.pdf`, for example `static/reading-presentations/r4-code-review-at-google/slides.pdf`. Export to PDF, since the site can't show a Google Slides link or a `.pptx`. If your artifact is something other than slides, such as a PR or a query, put a link to it on your last slide. Don't edit `course.config.json`; we link your PDF from the schedule when we merge.
 
 Write what you want people to have in their head when they walk in: the one claim, why it might be wrong, and the question you're going to open with.
 

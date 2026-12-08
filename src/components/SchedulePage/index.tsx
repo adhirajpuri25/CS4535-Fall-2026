@@ -488,6 +488,16 @@ function ScheduleTable({ entries, sectionName, lectureDays, labDays, assignments
                             {topic}
                           </div>
                         )}
+                        {!isHolidayCell && (lectureEntry?.lecture?.materials?.presentations?.length ?? 0) > 0 && (
+                          <div style={{ fontSize: '0.8rem', marginBottom: '0.25rem' }}>
+                            {lectureEntry!.lecture!.materials!.presentations!.map((p, idx) => (
+                              <React.Fragment key={p.url}>
+                                {idx > 0 && ' · '}
+                                <Link to={p.url}>{p.label}</Link>
+                              </React.Fragment>
+                            ))}
+                          </div>
+                        )}
                         {notes && !isHolidayCell && (
                           <div style={{
                             fontSize: '0.8rem',
